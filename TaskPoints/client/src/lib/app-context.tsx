@@ -8,7 +8,8 @@ export interface User {
   id: string;
   name: string;
   role: Role;
-  points: number;
+  runs: number;
+  wickets: number;
   avatar?: string;
 }
 
@@ -39,8 +40,9 @@ export interface Submission {
   status: SubmissionStatus;
   type: SubmissionType;
   timestamp: number;
-  pointsDelta: number; // +5 or -5 (snapshot)
+  pointsDelta: number; // +10 runs for custom tasks, -1 wicket for incomplete core tasks
   completionStatus?: "complete" | "incomplete";
+  isCustomTask?: boolean; // Custom tasks give runs, core tasks affect wickets
 }
 
 interface AppContextType {
@@ -62,11 +64,11 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 // Mock Initial Data
 const INITIAL_USERS: User[] = [
-  { id: "1", name: "Alice Admin", role: "admin", points: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alice" },
-  { id: "2", name: "Bob Builder", role: "associate", points: 10, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob" },
-  { id: "3", name: "Charlie Check", role: "approver", points: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Charlie" },
-  { id: "4", name: "Dave Director", role: "manager", points: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Dave" },
-  { id: "5", name: "Eve Employee", role: "associate", points: 25, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Eve" },
+  { id: "1", name: "Alice Admin", role: "admin", runs: 0, wickets: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alice" },
+  { id: "2", name: "Bob Builder", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob" },
+  { id: "3", name: "Charlie Check", role: "approver", runs: 0, wickets: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Charlie" },
+  { id: "4", name: "Dave Director", role: "manager", runs: 0, wickets: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Dave" },
+  { id: "5", name: "Eve Employee", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Eve" },
 ];
 
 const INITIAL_GOALS: Goal[] = [
@@ -106,11 +108,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const logout = () => setCurrentUser(null);
 
   const addUser = (name: string, role: Role) => {
+    const coreTaskCount = INITIAL_TASKS.filter(t => !t.isCustom).length;
     const newUser: User = {
       id: Math.random().toString(36).substr(2, 9),
       name,
       role,
-      points: 0,
+      runs: 0,
+      wickets: role === "associate" ? coreTaskCount : 0,
       avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${name}`,
     };
     setUsers([...users, newUser]);
@@ -153,8 +157,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       status: "pending",
       type: "completion",
       timestamp: Date.now(),
-      pointsDelta: completionStatus === "complete" ? 5 : 0,
+      pointsDelta: task.isCustom ? 10 : (completionStatus === "incomplete" ? -1 : 0),
       completionStatus,
+      isCustomTask: task.isCustom,
     };
     setSubmissions(prev => [newSubmission, ...prev]);
     toast({ title: "Submitted", description: `Task marked as ${completionStatus}.` });
@@ -191,17 +196,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setUsers((prevUsers) =>
           prevUsers.map((u) => {
             if (u.id === submission.associateId) {
-              return { ...u, points: u.points + submission.pointsDelta };
+              if (submission.isCustomTask) {
+                return { ...u, runs: u.runs + submission.pointsDelta };
+              } else {
+                return { ...u, wickets: Math.max(0, u.wickets + submission.pointsDelta) };
+              }
             }
             return u;
           })
         );
         
         const associate = users.find(u => u.id === submission.associateId);
-        toast({ 
-          title: "Approved", 
-          description: `${associate?.name} received ${submission.pointsDelta > 0 ? '+' : ''}${submission.pointsDelta} points.` 
-        });
+        if (submission.isCustomTask) {
+          toast({ 
+            title: "Approved", 
+            description: `${associate?.name} earned +${submission.pointsDelta} Runs!` 
+          });
+        } else if (submission.pointsDelta < 0) {
+          toast({ 
+            title: "Approved", 
+            description: `${associate?.name} lost ${Math.abs(submission.pointsDelta)} Wicket(s).` 
+          });
+        } else {
+          toast({ 
+            title: "Approved", 
+            description: `Task approved for ${associate?.name}.` 
+          });
+        }
       }
     } else {
         toast({ title: "Rejected", description: "Submission was rejected." });

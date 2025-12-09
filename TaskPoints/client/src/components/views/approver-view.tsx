@@ -58,8 +58,12 @@ export function ApproverView() {
                     <div className="text-sm text-muted-foreground">
                         Reported by: {getReporterName(sub.reporterId)}
                         <br />
-                        Impact: <span className={sub.pointsDelta > 0 ? "text-green-600 font-bold" : "text-red-600 font-bold"}>
-                            {sub.pointsDelta > 0 ? '+' : ''}{sub.pointsDelta} Points
+                        Impact: <span className={sub.pointsDelta > 0 ? "text-green-600 font-bold" : sub.pointsDelta < 0 ? "text-red-600 font-bold" : "text-slate-600 font-bold"}>
+                            {sub.isCustomTask 
+                              ? `+${sub.pointsDelta} Runs` 
+                              : sub.pointsDelta < 0 
+                                ? `${sub.pointsDelta} Wicket` 
+                                : "No change"}
                         </span>
                         {sub.completionStatus && (
                             <span className={`block mt-1 font-medium ${sub.completionStatus === 'complete' ? 'text-green-600' : 'text-amber-600'}`}>

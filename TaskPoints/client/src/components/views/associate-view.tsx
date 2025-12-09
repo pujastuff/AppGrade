@@ -70,14 +70,21 @@ export function AssociateView() {
 
   return (
     <div className="space-y-6 animate-in-up">
-      {/* Points Banner */}
+      {/* Runs & Wickets Banner */}
       <div className="bg-gradient-to-r from-primary to-blue-600 rounded-2xl p-8 text-white shadow-lg relative overflow-hidden">
         <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-white opacity-10 rounded-full blur-3xl"></div>
         <div className="relative z-10 flex items-end justify-between">
-          <div>
-            <h2 className="text-lg opacity-90 font-medium">Current Progress</h2>
-            <div className="text-6xl font-bold font-heading mt-2">{currentUser?.points}</div>
-            <p className="text-sm opacity-75 mt-2">Points Earned</p>
+          <div className="flex gap-8">
+            <div>
+              <h2 className="text-lg opacity-90 font-medium">Runs</h2>
+              <div className="text-5xl font-bold font-heading mt-2">{currentUser?.runs || 0}</div>
+              <p className="text-sm opacity-75 mt-2">From Custom Tasks</p>
+            </div>
+            <div>
+              <h2 className="text-lg opacity-90 font-medium">Wickets</h2>
+              <div className="text-5xl font-bold font-heading mt-2">{currentUser?.wickets || 0}</div>
+              <p className="text-sm opacity-75 mt-2">Remaining</p>
+            </div>
           </div>
           <div className="text-right hidden sm:block">
             <div className="text-3xl font-bold">{goals.length}</div>
@@ -123,7 +130,7 @@ export function AssociateView() {
                                             </Label>
                                             <div className="flex items-center gap-2 mt-1">
                                                 <span className="text-xs text-muted-foreground font-mono bg-slate-100 px-2 py-0.5 rounded">
-                                                    {task.points} pts
+                                                    {task.isCustom ? "+10 Runs" : "1 Wicket"}
                                                 </span>
                                                 {isCustom && <span className="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded font-medium">Custom</span>}
                                                 {isApproved && <span className="text-xs text-green-600 flex items-center gap-1"><CheckCircle2 className="w-3 h-3"/> Approved</span>}

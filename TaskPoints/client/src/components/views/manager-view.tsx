@@ -72,7 +72,7 @@ export function ManagerView() {
               <SelectContent>
                 {associates.map((user) => (
                   <SelectItem key={user.id} value={user.id}>
-                    {user.name} (Current Points: {user.points})
+                    {user.name} (Runs: {user.runs}, Wickets: {user.wickets})
                   </SelectItem>
                 ))}
               </SelectContent>
