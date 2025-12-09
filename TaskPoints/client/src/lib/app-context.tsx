@@ -176,9 +176,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       status: "pending",
       type: "failure_report",
       timestamp: Date.now(),
-      pointsDelta: isPositive ? 5 : -5,
+      pointsDelta: isPositive ? 10 : -10,
+      isCustomTask: true, // Manager reports affect Runs
     };
-    setSubmissions([newSubmission, ...submissions]);
+    setSubmissions(prev => [newSubmission, ...prev]);
     toast({ title: "Report Submitted", description: "Report sent to approver." });
   };
 

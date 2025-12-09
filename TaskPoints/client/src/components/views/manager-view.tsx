@@ -54,11 +54,11 @@ export function ManagerView() {
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="negative" id="negative" />
-                <Label htmlFor="negative" className="cursor-pointer">Negative (-5 pts)</Label>
+                <Label htmlFor="negative" className="cursor-pointer">Negative (-10 Runs)</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="positive" id="positive" />
-                <Label htmlFor="positive" className="cursor-pointer">Positive (+5 pts)</Label>
+                <Label htmlFor="positive" className="cursor-pointer">Positive (+10 Runs)</Label>
               </div>
             </RadioGroup>
           </div>
@@ -88,7 +88,7 @@ export function ManagerView() {
                 onChange={(e) => setDescription(e.target.value)}
             />
             <p className="text-xs text-muted-foreground">
-                If approved, this will {isPositive ? "add" : "deduct"} 5 points {isPositive ? "to" : "from"} the associate's score.
+                If approved, this will {isPositive ? "add" : "deduct"} 10 Runs {isPositive ? "to" : "from"} the associate's score.
             </p>
           </div>
 
