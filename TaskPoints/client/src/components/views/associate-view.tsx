@@ -44,15 +44,15 @@ export function AssociateView() {
 
   const handleFinalSubmission = async () => {
     setIsSubmitting(true);
-    // Process all selected tasks (both complete and incomplete)
-    const selectedTasks = Object.entries(taskSelections);
-
-    // Simulate batch processing
-    for (const [taskId, status] of selectedTasks) {
+    
+    // Submit ALL tasks for approval
+    for (const task of tasks) {
+        const currentStatus = getTaskStatus(task.id);
         // Only submit if not already pending/approved
-        const currentStatus = getTaskStatus(taskId);
         if (currentStatus === "none" || currentStatus === "rejected") {
-             submitTaskCompletion(taskId, status);
+            // Get the selection status, default to "incomplete" if not selected
+            const status = taskSelections[task.id] || "incomplete";
+            submitTaskCompletion(task.id, status);
         }
     }
     
