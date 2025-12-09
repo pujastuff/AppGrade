@@ -156,7 +156,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       pointsDelta: completionStatus === "complete" ? 5 : 0,
       completionStatus,
     };
-    setSubmissions([newSubmission, ...submissions]);
+    setSubmissions(prev => [newSubmission, ...prev]);
     toast({ title: "Submitted", description: `Task marked as ${completionStatus}.` });
   };
 
