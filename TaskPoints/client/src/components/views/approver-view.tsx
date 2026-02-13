@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Check, X, AlertTriangle, FileText, Target } from "lucide-react";
 
 export function ApproverView() {
-  const { submissions, reviewSubmission, users, goals } = useAppContext();
+  const { submissions, reviewSubmission, users, goals, currentUser } = useAppContext();
   
   const pendingSubmissions = submissions.filter(s => s.status === "pending");
 
