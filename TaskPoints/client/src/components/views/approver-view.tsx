@@ -8,6 +8,17 @@ export function ApproverView() {
   
   const pendingSubmissions = submissions.filter(s => s.status === "pending");
 
+  // Only Dave Director can approve
+  if (currentUser?.id !== "4") {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-muted-foreground bg-muted/30 rounded-xl border border-dashed">
+        <AlertTriangle className="w-12 h-12 mb-4 opacity-50" />
+        <p className="text-lg font-medium">Access Denied</p>
+        <p>Only the Director can approve submissions.</p>
+      </div>
+    );
+  }
+
   const getReporterName = (id: string) => users.find(u => u.id === id)?.name || "Unknown";
   const getAssociateName = (id: string) => users.find(u => u.id === id)?.name || "Unknown";
   const getGoalTitle = (id?: string) => goals.find(g => g.id === id)?.title || "General";

@@ -69,6 +69,13 @@ const INITIAL_USERS: User[] = [
   { id: "3", name: "Charlie Check", role: "approver", runs: 0, wickets: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Charlie" },
   { id: "4", name: "Dave Director", role: "manager", runs: 0, wickets: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Dave" },
   { id: "5", name: "Eve Employee", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Eve" },
+  { id: "6", name: "Frank Farmer", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Frank" },
+  { id: "7", name: "Grace Green", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Grace" },
+  { id: "8", name: "Hank Hill", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Hank" },
+  { id: "9", name: "Ivy Iris", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ivy" },
+  { id: "10", name: "Jack Jones", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Jack" },
+  { id: "11", name: "Kelly King", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Kelly" },
+  { id: "12", name: "Leo Lion", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Leo" },
 ];
 
 const INITIAL_GOALS: Goal[] = [
@@ -166,7 +173,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const submitFailureReport = (associateId: string, description: string, isPositive: boolean) => {
-    if (!currentUser || currentUser.role !== "manager") return;
+    if (!currentUser || (currentUser.role !== "manager" && currentUser.id !== "3")) return;
 
     const newSubmission: Submission = {
       id: Math.random().toString(36).substr(2, 9),
@@ -180,7 +187,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       isCustomTask: true, // Manager reports affect Runs
     };
     setSubmissions(prev => [newSubmission, ...prev]);
-    toast({ title: "Report Submitted", description: "Report sent to approver." });
+    toast({ title: "Report Submitted", description: "Report sent to Dave Director for approval." });
   };
 
   const reviewSubmission = (submissionId: string, approved: boolean) => {
