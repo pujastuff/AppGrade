@@ -99,6 +99,28 @@ export function AssociateView() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 pb-20">
+            {/* Approved Manager Reports */}
+            {submissions.filter(s => s.associateId === currentUser?.id && s.type === 'failure_report' && s.status === 'approved').map(sub => (
+              <Card key={sub.id} className={`border-l-4 ${sub.pointsDelta > 0 ? 'border-l-green-500' : 'border-l-red-500'}`}>
+                <CardHeader className="pb-2">
+                  <div className="flex justify-between items-start">
+                    <span className={`text-xs font-bold px-2 py-1 rounded uppercase tracking-wider ${
+                      sub.pointsDelta > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                    }`}>
+                      {sub.pointsDelta > 0 ? 'Performance Recognition' : 'Incident Report'}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{new Date(sub.timestamp).toLocaleDateString()}</span>
+                  </div>
+                  <CardTitle className="text-base mt-2">{sub.taskTitle}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className={`text-sm font-bold ${sub.pointsDelta > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                    Result: {sub.pointsDelta > 0 ? `+${sub.pointsDelta}` : sub.pointsDelta} Runs
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+
             {goals.map((goal) => (
                 <Card key={goal.id} className="overflow-hidden">
                     <CardHeader className="bg-slate-50 border-b border-slate-100 pb-4">

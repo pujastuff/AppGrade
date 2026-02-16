@@ -18,12 +18,12 @@ export function ManagerView() {
   const [activeGoalId, setActiveGoalId] = useState("");
 
   // Only Charlie Check can manage
-  if (currentUser?.id !== "3") {
+  if (currentUser?.id !== "3" && currentUser?.id !== "4") {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-muted-foreground bg-muted/30 rounded-xl border border-dashed">
         <AlertTriangle className="w-12 h-12 mb-4 opacity-50" />
         <p className="text-lg font-medium">Access Denied</p>
-        <p>Only Charlie Check can access the Manager Portal.</p>
+        <p>This portal is for Management and Directorship only.</p>
       </div>
     );
   }
