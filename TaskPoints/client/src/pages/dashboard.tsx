@@ -23,8 +23,8 @@ export default function Dashboard() {
     <DashboardLayout>
       {currentUser.role === "admin" && <AdminView />}
       {currentUser.role === "associate" && <AssociateView />}
-      {(currentUser.role === "manager" || currentUser.id === "4") && <ApproverView />}
-      {(currentUser.role === "manager" || currentUser.id === "3") && <ManagerView />}
+      {currentUser.role === "director" && <ApproverView />}
+      {currentUser.role === "manager" && <ManagerView />}
     </DashboardLayout>
   );
 }

@@ -17,13 +17,14 @@ export function ManagerView() {
   const [newTaskTitle, setNewTaskTitle] = useState("");
   const [activeGoalId, setActiveGoalId] = useState("");
 
-  // Only Charlie Check can manage
-  if (currentUser?.id !== "3" && currentUser?.id !== "4") {
+  // Only Charlie Check (Manager role) can access this portal
+  // Dave Director cannot submit tasks or set goals
+  if (currentUser?.role !== "manager") {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-muted-foreground bg-muted/30 rounded-xl border border-dashed">
         <AlertTriangle className="w-12 h-12 mb-4 opacity-50" />
         <p className="text-lg font-medium">Access Denied</p>
-        <p>This portal is for Management and Directorship only.</p>
+        <p>This portal is for Management only.</p>
       </div>
     );
   }

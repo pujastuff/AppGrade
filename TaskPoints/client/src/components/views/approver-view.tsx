@@ -8,8 +8,8 @@ export function ApproverView() {
   
   const pendingSubmissions = submissions.filter(s => s.status === "pending");
 
-  // Only Dave Director can approve
-  if (currentUser?.id !== "4") {
+  // Only Dave Director (Director role) can approve
+  if (currentUser?.role !== "director") {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-muted-foreground bg-muted/30 rounded-xl border border-dashed">
         <AlertTriangle className="w-12 h-12 mb-4 opacity-50" />

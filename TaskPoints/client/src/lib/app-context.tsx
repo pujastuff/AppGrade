@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 // Types
-export type Role = "admin" | "associate" | "approver" | "manager";
+export type Role = "admin" | "associate" | "director" | "manager";
 
 export interface User {
   id: string;
@@ -66,8 +66,8 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 const INITIAL_USERS: User[] = [
   { id: "1", name: "Alice Admin", role: "admin", runs: 0, wickets: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alice" },
   { id: "2", name: "Bob Builder", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob" },
-  { id: "3", name: "Charlie Check", role: "approver", runs: 0, wickets: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Charlie" },
-  { id: "4", name: "Dave Director", role: "manager", runs: 0, wickets: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Dave" },
+  { id: "3", name: "Charlie Check", role: "manager", runs: 0, wickets: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Charlie" },
+  { id: "4", name: "Dave Director", role: "director", runs: 0, wickets: 0, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Dave" },
   { id: "5", name: "Eve Employee", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Eve" },
   { id: "6", name: "Frank Farmer", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Frank" },
   { id: "7", name: "Grace Green", role: "associate", runs: 0, wickets: 9, avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Grace" },
@@ -110,12 +110,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const login = (userId: string) => {
     const user = users.find((u) => u.id === userId);
     if (user) {
-      // Dave Director (id: 4) should be manager role to approve
-      // Charlie Check (id: 3) should be manager role to submit/create
-      const activeUser = { ...user };
-      if (user.id === "4") activeUser.role = "manager";
-      if (user.id === "3") activeUser.role = "manager";
-      setCurrentUser(activeUser);
+      setCurrentUser(user);
     }
   };
 
