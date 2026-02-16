@@ -109,7 +109,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const login = (userId: string) => {
     const user = users.find((u) => u.id === userId);
-    if (user) setCurrentUser(user);
+    if (user) {
+      // Dave Director (id: 4) should be manager role to approve
+      // Charlie Check (id: 3) should be manager role to submit/create
+      const activeUser = { ...user };
+      if (user.id === "4") activeUser.role = "manager";
+      if (user.id === "3") activeUser.role = "manager";
+      setCurrentUser(activeUser);
+    }
   };
 
   const logout = () => setCurrentUser(null);

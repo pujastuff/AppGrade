@@ -4,24 +4,34 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useState } from "react";
-import { AlertTriangle, ThumbsUp, ThumbsDown } from "lucide-react";
+import { AlertTriangle, ThumbsUp, ThumbsDown, Target } from "lucide-react";
 
 export function ManagerView() {
   const { users, submitFailureReport, addTask, goals, currentUser } = useAppContext();
   const [selectedAssociate, setSelectedAssociate] = useState("");
   const [description, setDescription] = useState("");
   const [feedbackType, setFeedbackType] = useState<"positive" | "negative">("negative");
-  const [isTaskOpen, setIsTaskOpen] = useState(false);
   const [newTaskTitle, setNewTaskTitle] = useState("");
   const [activeGoalId, setActiveGoalId] = useState("");
+
+  // Only Charlie Check can manage
+  if (currentUser?.id !== "3") {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-muted-foreground bg-muted/30 rounded-xl border border-dashed">
+        <AlertTriangle className="w-12 h-12 mb-4 opacity-50" />
+        <p className="text-lg font-medium">Access Denied</p>
+        <p>Only Charlie Check can access the Manager Portal.</p>
+      </div>
+    );
+  }
 
   const associates = users.filter(u => u.role === "associate");
 
   const handleSubmit = () => {
     if (selectedAssociate && description) {
-        // Charlie is reporter (id: 3)
         submitFailureReport(selectedAssociate, description, feedbackType === "positive");
         setDescription("");
         setSelectedAssociate("");
@@ -33,14 +43,12 @@ export function ManagerView() {
     if (newTaskTitle && activeGoalId) {
       addTask(newTaskTitle, activeGoalId);
       setNewTaskTitle("");
-      setIsTaskOpen(false);
+      setActiveGoalId("");
     }
   };
 
   const isPositive = feedbackType === "positive";
 
-  // Charlie can submit on behalf of subordinates
-  // subordinates are all associates (IDs 2, 5, 6, 7, 8, 9, 10, 11, 12)
   return (
     <div className="max-w-4xl mx-auto space-y-6 animate-in-up">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

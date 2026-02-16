@@ -33,7 +33,7 @@ export function AdminView() {
     }
   };
 
-  const associates = users.filter(u => u.role === "associate").sort((a, b) => b.points - a.points);
+  const associates = users.filter(u => u.role === "associate").sort((a, b) => b.runs - a.runs);
 
   return (
     <div className="space-y-6 animate-in-up">
@@ -159,7 +159,14 @@ export function AdminView() {
                       {user.role}
                     </span>
                   </TableCell>
-                  <TableCell className="text-right font-mono">{user.role === 'associate' ? user.points : '-'}</TableCell>
+                  <TableCell className="text-right font-mono">
+                    {user.role === 'associate' ? (
+                      <div className="flex flex-col items-end">
+                        <span className="text-xs text-blue-600 font-bold">{user.runs} Runs</span>
+                        <span className="text-xs text-red-600 font-bold">{user.wickets} Wickets</span>
+                      </div>
+                    ) : '-'}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
