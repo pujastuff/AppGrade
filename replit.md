@@ -1,6 +1,6 @@
 # Overview
 
-TaskPoints (TaskReward) is a gamified team productivity application that tracks tasks, awards points, and uses a cricket-inspired scoring metaphor (runs and wickets). Users can submit task completions, report failures, and approvers/managers review submissions. The app features role-based access with four roles: admin, associate, approver, and manager, each with their own dashboard view.
+AppGrade is a gamified team productivity application that tracks tasks, awards points, and uses a cricket-inspired scoring metaphor (runs and wickets). Users can submit task completions, report failures, and approvers/managers review submissions. The app features role-based access with four roles: admin, associate, approver, and manager, each with their own dashboard view.
 
 The application follows a monorepo structure with a React frontend, Express backend, and PostgreSQL database using Drizzle ORM.
 

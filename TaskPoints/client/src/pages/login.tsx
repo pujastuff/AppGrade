@@ -28,7 +28,7 @@ export default function Login() {
         <div className="max-w-4xl w-full z-10 grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="flex flex-col justify-center space-y-6 p-4">
                 <div className="space-y-2">
-                    <h1 className="text-4xl font-bold tracking-tighter text-slate-900 font-heading">Task Reward System</h1>
+                    <h1 className="text-4xl font-bold tracking-tighter text-slate-900 font-heading">AppGrade</h1>
                     <p className="text-slate-600 text-lg">Gamify your team's productivity. Track tasks, earn points, and celebrate success.</p>
                 </div>
             </div>

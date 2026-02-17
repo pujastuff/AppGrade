@@ -15,9 +15,9 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         <div className="p-6 border-b border-border">
           <div className="flex items-center gap-2 text-primary font-bold text-xl font-heading">
             <div className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center">
-              T
+              A
             </div>
-            TaskReward
+            AppGrade
           </div>
         </div>
 
